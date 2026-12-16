@@ -81,6 +81,32 @@
     @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold;
   }
 
+  /* Member Audit Portal: section menu (phones) */
+  .audit-sheet {
+    @apply fixed inset-x-0 bottom-0 top-auto m-0 max-h-[85vh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-0 shadow-2xl;
+  }
+  .audit-sheet::backdrop {
+    background: rgba(0, 13, 56, 0.6);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .audit-sheet[open] {
+      animation: audit-sheet-in 0.22s ease-out;
+    }
+    .audit-sheet[open]::backdrop {
+      animation: audit-backdrop-in 0.22s ease-out;
+    }
+  }
+  @keyframes audit-sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes audit-backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* Rich text editor (admin forms) */
   .rich-text-editor .ql-toolbar {
     border: none;

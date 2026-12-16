@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { naira, formatDate, paymentStatus } from "@/lib/format";
 import { payLabel, docLabel } from "@/lib/site";
 import { StatusBadge, EmptyState } from "@/components/ui";
+import AuditSectionMenu from "@/components/AuditSectionMenu";
 
 type AuditData = {
   ok: boolean;
@@ -194,7 +195,7 @@ function AuditBody() {
             </button>
           </div>
         </div>
-        <div className="flex gap-1 overflow-x-auto border-t border-white/10 px-4">
+        <div className="hidden gap-1 overflow-x-auto border-t border-white/10 px-4 md:flex">
           {tabs.map(([key, label]) => (
             <button
               key={key}
@@ -211,7 +212,9 @@ function AuditBody() {
         </div>
       </div>
 
-      <div className="mt-8">
+      <AuditSectionMenu sections={tabs} current={tab} onSelect={setTab} />
+
+      <div className="mt-3 md:mt-8">
         {tab === "payments" && (
           <PaymentsView data={data} />
         )}
